@@ -1,0 +1,9 @@
+[submodule "deps/lance"]
+	path = deps/lance
+	url = https://github.com/lancedb/lance.git
+[submodule "deps/datafusion"]
+	path = deps/datafusion
+	url = https://github.com/apache/datafusion.git
+[submodule "deps/ballista"]
+	path = deps/ballista
+	url = https://github.com/apache/datafusion-ballista.git

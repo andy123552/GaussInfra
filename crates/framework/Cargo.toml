@@ -1,0 +1,31 @@
+[package]
+name = "gaussinfra-framework"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+async-trait = "0.1"
+arrow = "57"
+arrow-array = "57"
+arrow-schema = "57"
+clap = { version = "4", features = ["derive"] }
+datafusion = "52.5.0"
+datafusion-proto = "52"
+futures = "0.3"
+lance = { git = "file:///home/zjh/Projects/GaussInfraMVP/deps/lance", package = "lance", features = ["substrait"] }
+lance-datafusion = { git = "file:///home/zjh/Projects/GaussInfraMVP/deps/lance", package = "lance-datafusion" }
+prost = "0.14"
+rand = "0.8"
+tokio = { version = "1", features = ["full"] }
+ballista = { git = "file:///home/zjh/Projects/GaussInfraMVP/deps/ballista", package = "ballista", default-features = false, optional = true }
+ballista-core = { git = "file:///home/zjh/Projects/GaussInfraMVP/deps/ballista", package = "ballista-core", default-features = false, optional = true }
+ballista-executor = { git = "file:///home/zjh/Projects/GaussInfraMVP/deps/ballista", package = "ballista-executor", default-features = false, optional = true }
+ballista-scheduler = { git = "file:///home/zjh/Projects/GaussInfraMVP/deps/ballista", package = "ballista-scheduler", default-features = false, optional = true }
+
+[features]
+default = []
+distributed = ["ballista", "ballista-core", "ballista-executor", "ballista-scheduler"]
+
+[dev-dependencies]
+tempfile = "3"
