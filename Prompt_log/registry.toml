@@ -1,0 +1,19 @@
+# 本文件定义 Prompt_log/ 下允许使用的 type 与 provider 枚举。
+# 新增条目前，若现有枚举不够用，先在此登记，再建 log 文件。
+# registry 变更单独 commit，例如：log-registry: add type `xxx`
+
+[types]
+spec     = "方案 / 需求描述"
+review   = "代码或方案检视"
+decision = "架构 / 策略决策（ADR 风格）"
+task     = "派给 agent 的 prompt + 成果归档"
+debug    = "调试过程记录"
+doc      = "文档调整记录"
+refactor = "代码或架构重构"
+note     = "讨论、会议、杂项"
+
+[providers]
+byJiahao = "zjh（项目拥有者）"
+byClaude = "Claude（AI 助手）"
+byAgent  = "subagent（Claude 派生的子代理）"
+byMixed  = "多方共同产出"
