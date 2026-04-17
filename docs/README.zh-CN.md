@@ -1,4 +1,4 @@
-# GaussInfraMVP 文档索引（中文）
+# GaussInfra 文档索引（中文）
 
 `docs` 按受众和用途拆分，减少重复内容。
 

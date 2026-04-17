@@ -1,4 +1,4 @@
-# GaussInfra MVP
+# GaussInfra
 
 Source-level integration MVP based on Lance + DataFusion + Ballista.
 
@@ -20,7 +20,6 @@ Source-level integration MVP based on Lance + DataFusion + Ballista.
 ## Commands (inside WSL)
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
 cargo run -p gaussinfra-framework -- ingest --data-path ./data --num-rows 10000
 cargo run -p gaussinfra-framework -- standalone --data-path ./data
 

@@ -1,4 +1,4 @@
-Title:        GaussInfraMVP 系统设计文档  
+Title:        GaussInfra 系统设计文档  
 Author:       GaussInfra Team / AI Copilot  
 Status:       Draft  
 Created:      2026-04-16  
@@ -7,7 +7,7 @@ Reviewers:    Framework、Storage、Distributed Execution 负责人
 
 # 1. 摘要（TL;DR）
 
-GaussInfraMVP 是基于 Lance（存储）、DataFusion（本地查询）、Ballista（分布式执行）的源码级集成。  
+GaussInfra 是基于 Lance（存储）、DataFusion（本地查询）、Ballista（分布式执行）的源码级集成。  
 当前版本已经具备 ingest、standalone 标量/向量查询，以及 feature-gated 的分布式 SQL 执行能力。  
 本设计的目标是先建立稳定、可扩展的集成骨架，再逐步演进为面向生产的地理/向量分析基础设施。  
 下一阶段重点是可靠性加固、可观测性补齐，以及 catalog/metadata 等服务化边界建设。  

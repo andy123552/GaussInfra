@@ -6,13 +6,13 @@ This document focuses on setup, runnable commands, testing, and quick troublesho
 
 - OS: Linux/WSL2 recommended
 - Rust toolchain with Cargo (`rustup`, `cargo`)
-- Repository cloned at `/home/zjh/Projects/GaussInfraMVP`
+- Repository cloned at `/home/zjh/Projects/GaussInfra`
 - Submodules initialized (`deps/lance`, `deps/ballista`)
 
 ## 2. Build and Check
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
+cd /home/zjh/Projects/GaussInfra
 cargo fmt
 cargo check -p gaussinfra-framework
 cargo check -p gaussinfra-framework --features distributed
@@ -45,28 +45,28 @@ Open multiple terminals.
 ### Terminal 1: scheduler
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
+cd /home/zjh/Projects/GaussInfra
 cargo run -p gaussinfra-framework --features distributed -- scheduler --bind 0.0.0.0:50050
 ```
 
 ### Terminal 2: executor 1
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
+cd /home/zjh/Projects/GaussInfra
 cargo run -p gaussinfra-framework --features distributed -- executor --scheduler 127.0.0.1:50050 --bind 127.0.0.1:50051 --data-path ./data/executor1
 ```
 
 ### Terminal 3: executor 2 (optional)
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
+cd /home/zjh/Projects/GaussInfra
 cargo run -p gaussinfra-framework --features distributed -- executor --scheduler 127.0.0.1:50050 --bind 127.0.0.1:50053 --data-path ./data/executor2
 ```
 
 ### Terminal 4: distributed query
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
+cd /home/zjh/Projects/GaussInfra
 cargo run -p gaussinfra-framework --features distributed -- distributed-query --scheduler 127.0.0.1:50050 --sql "SELECT 1 AS ok"
 ```
 
@@ -93,7 +93,7 @@ cargo run -p gaussinfra-framework --features distributed -- distributed-query \
 ## 6. Tests
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
+cd /home/zjh/Projects/GaussInfra
 cargo test -p gaussinfra-framework
 cargo test -p gaussinfra-framework --features distributed
 ```

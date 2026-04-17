@@ -1,4 +1,4 @@
-# GaussInfraMVP Docs Index (EN)
+# GaussInfra Docs Index (EN)
 
 This folder is split by audience and purpose to reduce context switching.
 

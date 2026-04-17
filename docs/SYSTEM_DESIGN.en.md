@@ -1,4 +1,4 @@
-Title:        GaussInfraMVP System Design  
+Title:        GaussInfra System Design  
 Author:       GaussInfra Team / AI Copilot  
 Status:       Draft  
 Created:      2026-04-16  
@@ -7,7 +7,7 @@ Reviewers:    Framework, Storage, Distributed Execution owners
 
 # 1. Summary (TL;DR)
 
-GaussInfraMVP is a source-level integration of Lance (storage), DataFusion (local query), and Ballista (distributed execution).  
+GaussInfra is a source-level integration of Lance (storage), DataFusion (local query), and Ballista (distributed execution).  
 The current implementation already supports ingest, standalone scalar/vector query, and feature-gated distributed SQL execution.  
 The design goal is to establish a stable integration skeleton that can evolve into a production-oriented geospatial/vector analytical infrastructure.  
 Near-term work is focused on reliability hardening, observability, and service decomposition (catalog/metadata/governance).  

@@ -1,10 +1,10 @@
 # AGENT_PLAYBOOK (EN)
 
-This document is for AI-agent incremental modifications on `GaussInfraMVP`.
+This document is for AI-agent incremental modifications on `GaussInfra`.
 
 ## 1. Scope
 
-- Workspace root: `/home/zjh/Projects/GaussInfraMVP`
+- Workspace root: `/home/zjh/Projects/GaussInfra`
 - Primary crate: `crates/framework`
 - Key upstream dependencies (git submodules): `deps/lance`, `deps/ballista`
 - Supported modes:

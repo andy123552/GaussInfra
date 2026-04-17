@@ -6,13 +6,13 @@
 
 - 系统：推荐 Linux / WSL2
 - 已安装 Rust 工具链（`rustup`、`cargo`）
-- 仓库路径：`/home/zjh/Projects/GaussInfraMVP`
+- 仓库路径：`/home/zjh/Projects/GaussInfra`
 - 已初始化子模块（`deps/lance`、`deps/ballista`）
 
 ## 2. 构建与检查
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
+cd /home/zjh/Projects/GaussInfra
 cargo fmt
 cargo check -p gaussinfra-framework
 cargo check -p gaussinfra-framework --features distributed
@@ -45,28 +45,28 @@ cargo run -p gaussinfra-framework -- standalone --data-path ./data --sql "SELECT
 ### 终端 1：启动 scheduler
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
+cd /home/zjh/Projects/GaussInfra
 cargo run -p gaussinfra-framework --features distributed -- scheduler --bind 0.0.0.0:50050
 ```
 
 ### 终端 2：启动 executor 1
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
+cd /home/zjh/Projects/GaussInfra
 cargo run -p gaussinfra-framework --features distributed -- executor --scheduler 127.0.0.1:50050 --bind 127.0.0.1:50051 --data-path ./data/executor1
 ```
 
 ### 终端 3：启动 executor 2（可选）
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
+cd /home/zjh/Projects/GaussInfra
 cargo run -p gaussinfra-framework --features distributed -- executor --scheduler 127.0.0.1:50050 --bind 127.0.0.1:50053 --data-path ./data/executor2
 ```
 
 ### 终端 4：提交分布式查询
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
+cd /home/zjh/Projects/GaussInfra
 cargo run -p gaussinfra-framework --features distributed -- distributed-query --scheduler 127.0.0.1:50050 --sql "SELECT 1 AS ok"
 ```
 
@@ -93,7 +93,7 @@ cargo run -p gaussinfra-framework --features distributed -- distributed-query \
 ## 6. 测试命令
 
 ```bash
-cd /home/zjh/Projects/GaussInfraMVP
+cd /home/zjh/Projects/GaussInfra
 cargo test -p gaussinfra-framework
 cargo test -p gaussinfra-framework --features distributed
 ```
