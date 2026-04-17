@@ -1,62 +1,57 @@
 # GaussInfra
 
-Source-level integration MVP based on Lance + DataFusion + Ballista.
+Distributed analytics integration for Lance tables with DataFusion and Ballista.
 
-## Layout
+Quick Start | System Design | Developer Guide | Agent Playbook
 
-- `deps/` submodules for upstream components
-- `crates/framework/` glue-layer crate for ingest and query paths
-- `tests/` and `crates/framework/tests/` integration smoke tests
+[Quickstart (EN)](docs/QUICKSTART.en.md) | [System Design (EN)](docs/SYSTEM_DESIGN.en.md) | [Developer Guide (EN)](docs/DEVELOPER_GUIDE.en.md) | [Agent Playbook (EN)](docs/AGENT_PLAYBOOK.en.md)  
+[Quickstart (ZH)](docs/QUICKSTART.zh-CN.md) | [System Design (ZH)](docs/SYSTEM_DESIGN.zh-CN.md) | [Developer Guide (ZH)](docs/DEVELOPER_GUIDE.zh-CN.md) | [Docs Index (ZH)](docs/README.zh-CN.md)
 
-## Current status
+* * *
 
-- Step 1-2 completed: workspace + submodules + version pinning
-- Step 4-6 baseline completed: ingest + standalone scalar/vector query code path
-- Distributed mode available behind `distributed` feature:
-  - scheduler startup
-  - configurable executor startup (`--bind`)
-  - remote SQL submission (`distributed-query`)
+## What Is GaussInfra?
 
-## Commands (inside WSL)
+GaussInfra provides a source-level integration skeleton across:
+
+- Lance for storage and vector indexing
+- DataFusion for local SQL execution
+- Ballista for distributed scheduling and execution
+
+The repository focuses on MVP integration quality, clear module boundaries, and reliable incremental evolution.
+
+* * *
+
+## Repository Navigation
+
+| Goal | Start Here |
+|---|---|
+| Understand roadmap, goals, and TODOs | [`docs/SYSTEM_DESIGN.en.md`](docs/SYSTEM_DESIGN.en.md) |
+| Understand code architecture and call paths | [`docs/DEVELOPER_GUIDE.en.md`](docs/DEVELOPER_GUIDE.en.md) |
+| Build, run, and test quickly | [`docs/QUICKSTART.en.md`](docs/QUICKSTART.en.md) |
+| Run AI-agent incremental changes safely | [`docs/AGENT_PLAYBOOK.en.md`](docs/AGENT_PLAYBOOK.en.md) |
+| Read Chinese docs | [`docs/README.zh-CN.md`](docs/README.zh-CN.md) |
+
+* * *
+
+## Repository Layout
+
+- `crates/framework/`: integration crate (`storage`, `query`, `cluster`, `distributed_serde`)
+- `deps/`: upstream submodules (`lance`, `datafusion`, `ballista`)
+- `docs/`: design, developer, quickstart, and agent playbook documents
+- `tests/` and `crates/framework/tests/`: integration smoke test scopes
+
+* * *
+
+## Minimal Run Commands
+
+For full procedures and troubleshooting, use Quickstart docs.
 
 ```bash
-cargo run -p gaussinfra-framework -- ingest --data-path ./data --num-rows 10000
-cargo run -p gaussinfra-framework -- standalone --data-path ./data
+# build checks
+cargo check -p gaussinfra-framework
+cargo check -p gaussinfra-framework --features distributed
 
-# distributed mode (feature gated)
-# terminal 1
-cargo run -p gaussinfra-framework --features distributed -- scheduler --bind 0.0.0.0:50050
-# terminal 2
-cargo run -p gaussinfra-framework --features distributed -- executor --scheduler 127.0.0.1:50050 --bind 127.0.0.1:50051 --data-path ./data/executor1
-# terminal 3 (optional second executor on same host)
-cargo run -p gaussinfra-framework --features distributed -- executor --scheduler 127.0.0.1:50050 --bind 127.0.0.1:50053 --data-path ./data/executor2
-# terminal 4
-cargo run -p gaussinfra-framework --features distributed -- distributed-query --scheduler 127.0.0.1:50050 --sql "SELECT 1 AS ok"
-
-# real-table example (run in WSL to avoid shell quoting issues)
-cat > /tmp/create_demo.sql <<'SQL'
-CREATE EXTERNAL TABLE demo (id INT, category VARCHAR, value INT)
-STORED AS CSV
-LOCATION '/tmp/gi_demo.csv'
-OPTIONS ('has_header' 'true')
-SQL
-cat > /tmp/query_demo.sql <<'SQL'
-SELECT COUNT(*) AS cnt FROM demo WHERE category = 'building'
-SQL
-cargo run -p gaussinfra-framework --features distributed -- distributed-query \
-  --scheduler 127.0.0.1:50050 \
-  --prepare-sql-file /tmp/create_demo.sql \
-  --sql-file /tmp/query_demo.sql
-
-# query Lance dataset in distributed mode
-cat > /tmp/create_lance.sql <<'SQL'
-CREATE EXTERNAL TABLE lance_demo STORED AS LANCE LOCATION '/tmp/demo.lance'
-SQL
-cat > /tmp/query_lance.sql <<'SQL'
-SELECT COUNT(*) AS cnt FROM lance_demo WHERE category = 'building'
-SQL
-cargo run -p gaussinfra-framework --features distributed -- distributed-query \
-  --scheduler 127.0.0.1:50050 \
-  --prepare-sql-file /tmp/create_lance.sql \
-  --sql-file /tmp/query_lance.sql
+# tests
+cargo test -p gaussinfra-framework
+cargo test -p gaussinfra-framework --features distributed
 ```
