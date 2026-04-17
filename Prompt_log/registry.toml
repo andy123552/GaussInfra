@@ -14,6 +14,3 @@ note     = "讨论、会议、杂项"
 
 [providers]
 byJiahao = "zjh（项目拥有者）"
-byClaude = "Claude（AI 助手）"
-byAgent  = "subagent（Claude 派生的子代理）"
-byMixed  = "多方共同产出"

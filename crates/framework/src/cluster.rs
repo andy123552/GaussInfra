@@ -5,13 +5,7 @@ use anyhow::Context;
 use anyhow::Result;
 
 #[cfg(feature = "distributed")]
-use async_trait::async_trait;
-#[cfg(feature = "distributed")]
 use ballista_core::config::TaskSchedulingPolicy;
-#[cfg(feature = "distributed")]
-use ballista_core::extension::{
-    ballista_aggregate_functions, ballista_scalar_functions, ballista_window_functions,
-};
 #[cfg(feature = "distributed")]
 use ballista_core::serde::BallistaPhysicalExtensionCodec;
 #[cfg(feature = "distributed")]
@@ -23,25 +17,17 @@ use ballista_scheduler::config::SchedulerConfig;
 #[cfg(feature = "distributed")]
 use ballista_scheduler::scheduler_process;
 #[cfg(feature = "distributed")]
-use datafusion::catalog::{Session, TableProviderFactory};
-#[cfg(feature = "distributed")]
 use datafusion::datasource::TableProvider;
 #[cfg(feature = "distributed")]
 use datafusion::execution::context::{SessionState, TaskContext};
 #[cfg(feature = "distributed")]
-use datafusion::execution::runtime_env::{RuntimeEnv, RuntimeEnvBuilder};
-#[cfg(feature = "distributed")]
-use datafusion::execution::session_state::SessionStateBuilder;
-#[cfg(feature = "distributed")]
-use datafusion::logical_expr::CreateExternalTable;
+use datafusion::execution::runtime_env::RuntimeEnvBuilder;
 #[cfg(feature = "distributed")]
 use datafusion::physical_plan::ExecutionPlan;
 #[cfg(feature = "distributed")]
 use datafusion::prelude::SessionConfig;
 #[cfg(feature = "distributed")]
 use datafusion_proto::physical_plan::{ComposedPhysicalExtensionCodec, PhysicalExtensionCodec};
-#[cfg(feature = "distributed")]
-use futures::executor;
 #[cfg(feature = "distributed")]
 use lance::datafusion::LanceTableProvider;
 #[cfg(feature = "distributed")]
@@ -60,7 +46,11 @@ use prost::Message;
 use std::net::SocketAddr;
 #[cfg(feature = "distributed")]
 use std::sync::Arc;
+#[cfg(feature = "distributed")]
+use tracing::info;
 
+#[cfg(feature = "distributed")]
+use crate::distributed_runtime::{block_on_lance, build_distributed_session_state, df_exec_err};
 #[cfg(feature = "distributed")]
 use crate::distributed_serde::lance_ballista_logical_serde;
 
@@ -73,54 +63,6 @@ fn split_host_port(addr: &str) -> Result<(String, u16)> {
         .parse::<u16>()
         .with_context(|| format!("invalid port in address '{addr}'"))?;
     Ok((host.to_string(), port))
-}
-
-#[cfg(feature = "distributed")]
-fn df_exec_err(msg: impl Into<String>) -> datafusion::error::DataFusionError {
-    datafusion::error::DataFusionError::Execution(msg.into())
-}
-
-#[cfg(feature = "distributed")]
-#[derive(Debug, Default)]
-struct LanceTableFactory;
-
-#[cfg(feature = "distributed")]
-#[async_trait]
-impl TableProviderFactory for LanceTableFactory {
-    async fn create(
-        &self,
-        _state: &dyn Session,
-        cmd: &CreateExternalTable,
-    ) -> datafusion::error::Result<Arc<dyn TableProvider>> {
-        let uri = cmd.location.to_string();
-        let dataset = Dataset::open(&uri)
-            .await
-            .map_err(|e| df_exec_err(format!("failed to open lance dataset '{uri}': {e}")))?;
-        Ok(Arc::new(LanceTableProvider::new(
-            Arc::new(dataset),
-            false,
-            false,
-        )))
-    }
-}
-
-#[cfg(feature = "distributed")]
-fn build_session_state(
-    config: SessionConfig,
-    runtime: Arc<RuntimeEnv>,
-) -> datafusion::common::Result<SessionState> {
-    let mut state = SessionStateBuilder::new()
-        .with_default_features()
-        .with_config(config)
-        .with_runtime_env(runtime)
-        .with_scalar_functions(ballista_scalar_functions())
-        .with_aggregate_functions(ballista_aggregate_functions())
-        .with_window_functions(ballista_window_functions())
-        .build();
-    state
-        .table_factories_mut()
-        .insert("LANCE".to_string(), Arc::new(LanceTableFactory));
-    Ok(state)
 }
 
 #[cfg(feature = "distributed")]
@@ -181,7 +123,7 @@ fn scheduler_session_builder(
 ) -> Arc<dyn Fn(SessionConfig) -> datafusion::common::Result<SessionState> + Send + Sync> {
     Arc::new(move |config: SessionConfig| {
         let runtime = Arc::new(RuntimeEnvBuilder::new().build()?);
-        let state = build_session_state(config, runtime)?;
+        let state = build_distributed_session_state(config, runtime)?;
         register_lance_tables_in_state(&state, tables.as_ref())?;
         Ok(state)
     })
@@ -189,30 +131,7 @@ fn scheduler_session_builder(
 
 #[cfg(feature = "distributed")]
 fn state_from_task_ctx(ctx: &TaskContext) -> datafusion::common::Result<SessionState> {
-    build_session_state(ctx.session_config().clone(), ctx.runtime_env().clone())
-}
-
-#[cfg(feature = "distributed")]
-fn block_on_lance<T, E, F>(future: F) -> datafusion::error::Result<T>
-where
-    F: std::future::Future<Output = std::result::Result<T, E>>,
-    E: std::fmt::Display,
-{
-    match tokio::runtime::Handle::try_current() {
-        Ok(handle) => {
-            let _guard = handle.enter();
-            executor::block_on(future).map_err(|e| df_exec_err(e.to_string()))
-        }
-        Err(_) => {
-            let runtime = tokio::runtime::Builder::new_current_thread()
-                .enable_all()
-                .build()
-                .map_err(|e| df_exec_err(format!("failed to create tokio runtime: {e}")))?;
-            runtime
-                .block_on(future)
-                .map_err(|e| df_exec_err(e.to_string()))
-        }
-    }
+    build_distributed_session_state(ctx.session_config().clone(), ctx.runtime_env().clone())
 }
 
 #[cfg(feature = "distributed")]
@@ -255,7 +174,7 @@ impl PhysicalExtensionCodec for LanceFilteredReadPlanSerde {
             )));
         };
         let runtime = Arc::new(RuntimeEnvBuilder::new().build()?);
-        let state = build_session_state(SessionConfig::new(), runtime)?;
+        let state = build_distributed_session_state(SessionConfig::new(), runtime)?;
         let proto = block_on_lance(filtered_read_exec_to_proto(exec, &state))?;
         proto.encode(buf).map_err(|e| {
             df_exec_err(format!(
@@ -278,6 +197,11 @@ fn composed_physical_plan_serde() -> Arc<dyn PhysicalExtensionCodec> {
 pub async fn start_scheduler(bind_addr: &str, lance_tables: &[String]) -> Result<()> {
     let (bind_host, bind_port) = split_host_port(bind_addr)?;
     let lance_tables = Arc::new(parse_lance_table_registrations(lance_tables)?);
+    info!(
+        bind_addr = %bind_addr,
+        lance_tables = lance_tables.len(),
+        "starting Ballista scheduler"
+    );
     let mut config = SchedulerConfig::default()
         .with_hostname(bind_host.clone())
         .with_port(bind_port)
@@ -309,6 +233,13 @@ pub async fn start_executor(scheduler_addr: &str, bind_addr: &str, data_path: &s
     let (scheduler_host, scheduler_port) = split_host_port(scheduler_addr)?;
     std::fs::create_dir_all(data_path)
         .with_context(|| format!("failed to create executor work dir '{data_path}'"))?;
+    info!(
+        scheduler_addr = %scheduler_addr,
+        bind_addr = %bind_addr,
+        grpc_port,
+        data_path = %data_path,
+        "starting Ballista executor"
+    );
 
     let config = ExecutorProcessConfig {
         bind_host,

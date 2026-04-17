@@ -10,8 +10,8 @@ arrow = "57"
 arrow-array = "57"
 arrow-schema = "57"
 clap = { version = "4", features = ["derive"] }
-datafusion = "52.5.0"
-datafusion-proto = "52"
+datafusion = "=52.5.0"
+datafusion-proto = "=52.5.0"
 futures = "0.3"
 lance = { git = "file:///home/zjh/Projects/GaussInfra/deps/lance", package = "lance", features = ["substrait"] }
 lance-datafusion = { git = "file:///home/zjh/Projects/GaussInfra/deps/lance", package = "lance-datafusion" }
@@ -22,6 +22,8 @@ ballista = { git = "file:///home/zjh/Projects/GaussInfra/deps/ballista", package
 ballista-core = { git = "file:///home/zjh/Projects/GaussInfra/deps/ballista", package = "ballista-core", default-features = false, optional = true }
 ballista-executor = { git = "file:///home/zjh/Projects/GaussInfra/deps/ballista", package = "ballista-executor", default-features = false, optional = true }
 ballista-scheduler = { git = "file:///home/zjh/Projects/GaussInfra/deps/ballista", package = "ballista-scheduler", default-features = false, optional = true }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 [features]
 default = []

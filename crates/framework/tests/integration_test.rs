@@ -6,6 +6,8 @@ use gaussinfra_framework::{build_test_batches, count_rows, query, random_query_v
 #[cfg(feature = "distributed")]
 use std::fs;
 #[cfg(feature = "distributed")]
+use std::net::TcpListener as StdTcpListener;
+#[cfg(feature = "distributed")]
 use std::time::{Duration, Instant};
 #[cfg(feature = "distributed")]
 use tokio::net::TcpStream;
@@ -60,6 +62,33 @@ async fn wait_for_port(addr: &str, timeout: Duration) -> anyhow::Result<()> {
 }
 
 #[cfg(feature = "distributed")]
+fn reserve_loopback_port() -> anyhow::Result<(String, StdTcpListener)> {
+    let listener = StdTcpListener::bind("127.0.0.1:0")?;
+    Ok((listener.local_addr()?.to_string(), listener))
+}
+
+#[cfg(feature = "distributed")]
+fn reserve_executor_bind_port() -> anyhow::Result<(String, [StdTcpListener; 2])> {
+    loop {
+        let bind_listener = StdTcpListener::bind("127.0.0.1:0")?;
+        let bind_port = bind_listener.local_addr()?.port();
+        if bind_port >= 65534 {
+            continue;
+        }
+
+        match StdTcpListener::bind(("127.0.0.1", bind_port + 1)) {
+            Ok(grpc_listener) => {
+                return Ok((
+                    format!("127.0.0.1:{bind_port}"),
+                    [bind_listener, grpc_listener],
+                ));
+            }
+            Err(_) => continue,
+        }
+    }
+}
+
+#[cfg(feature = "distributed")]
 #[tokio::test]
 async fn smoke_distributed_query() -> anyhow::Result<()> {
     let dir = tempfile::tempdir()?;
@@ -73,24 +102,26 @@ async fn smoke_distributed_query() -> anyhow::Result<()> {
     let data_path = dir.path().join("executor-data");
     let data_path = data_path.to_string_lossy().to_string();
 
-    let scheduler = "127.0.0.1:50150";
-    let executor = "127.0.0.1:50151";
+    let (scheduler, scheduler_reservation) = reserve_loopback_port()?;
+    let (executor, executor_reservations) = reserve_executor_bind_port()?;
+    drop(scheduler_reservation);
+    drop(executor_reservations);
 
-    let scheduler_addr = scheduler.to_string();
+    let scheduler_addr = scheduler.clone();
     let scheduler_tables: Vec<String> = Vec::new();
     let scheduler_task =
         tokio::spawn(
             async move { cluster::start_scheduler(&scheduler_addr, &scheduler_tables).await },
         );
-    wait_for_port(scheduler, Duration::from_secs(15)).await?;
+    wait_for_port(&scheduler, Duration::from_secs(15)).await?;
 
-    let scheduler_for_executor = scheduler.to_string();
-    let executor_bind = executor.to_string();
+    let scheduler_for_executor = scheduler.clone();
+    let executor_bind = executor.clone();
     let executor_data_path = data_path.clone();
     let executor_task = tokio::spawn(async move {
         cluster::start_executor(&scheduler_for_executor, &executor_bind, &executor_data_path).await
     });
-    wait_for_port(executor, Duration::from_secs(15)).await?;
+    wait_for_port(&executor, Duration::from_secs(15)).await?;
 
     let create_sql = format!(
         "CREATE EXTERNAL TABLE demo (id INT, category VARCHAR, value INT) STORED AS CSV LOCATION '{csv_path}' OPTIONS ('has_header' 'true')"
@@ -98,7 +129,7 @@ async fn smoke_distributed_query() -> anyhow::Result<()> {
 
     let result = async {
         let batches = query::distributed_sql_script(
-            scheduler,
+            &scheduler,
             &[
                 create_sql.as_str(),
                 "SELECT COUNT(*) AS cnt FROM demo WHERE category = 'building'",
@@ -131,31 +162,33 @@ async fn smoke_distributed_lance_table_query() -> anyhow::Result<()> {
     let data_path = dir.path().join("executor-data");
     let data_path = data_path.to_string_lossy().to_string();
 
-    let scheduler = "127.0.0.1:50160";
-    let executor = "127.0.0.1:50161";
+    let (scheduler, scheduler_reservation) = reserve_loopback_port()?;
+    let (executor, executor_reservations) = reserve_executor_bind_port()?;
+    drop(scheduler_reservation);
+    drop(executor_reservations);
 
-    let scheduler_addr = scheduler.to_string();
+    let scheduler_addr = scheduler.clone();
     let scheduler_tables: Vec<String> = Vec::new();
     let scheduler_task =
         tokio::spawn(
             async move { cluster::start_scheduler(&scheduler_addr, &scheduler_tables).await },
         );
-    wait_for_port(scheduler, Duration::from_secs(15)).await?;
+    wait_for_port(&scheduler, Duration::from_secs(15)).await?;
 
-    let scheduler_for_executor = scheduler.to_string();
-    let executor_bind = executor.to_string();
+    let scheduler_for_executor = scheduler.clone();
+    let executor_bind = executor.clone();
     let executor_data_path = data_path.clone();
     let executor_task = tokio::spawn(async move {
         cluster::start_executor(&scheduler_for_executor, &executor_bind, &executor_data_path).await
     });
-    wait_for_port(executor, Duration::from_secs(15)).await?;
+    wait_for_port(&executor, Duration::from_secs(15)).await?;
 
     let lance_path = lance_path.replace('\'', "''");
     let create_sql = format!("CREATE EXTERNAL TABLE demo STORED AS LANCE LOCATION '{lance_path}'");
 
     let result = async {
         let batches = query::distributed_sql_script(
-            scheduler,
+            &scheduler,
             &[
                 create_sql.as_str(),
                 "SELECT COUNT(*) AS cnt FROM demo WHERE category = 'building'",

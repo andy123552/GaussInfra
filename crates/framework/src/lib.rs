@@ -1,5 +1,7 @@
 ﻿pub mod cluster;
 #[cfg(feature = "distributed")]
+pub(crate) mod distributed_runtime;
+#[cfg(feature = "distributed")]
 pub(crate) mod distributed_serde;
 pub mod query;
 pub mod storage;

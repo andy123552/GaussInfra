@@ -1,28 +1,20 @@
 use anyhow::Result;
 use arrow_array::RecordBatch;
 #[cfg(feature = "distributed")]
-use async_trait::async_trait;
-#[cfg(feature = "distributed")]
 use ballista::prelude::SessionConfigExt;
-#[cfg(feature = "distributed")]
-use datafusion::catalog::{Session, TableProviderFactory};
 #[cfg(feature = "distributed")]
 use datafusion::execution::context::SessionState;
 #[cfg(feature = "distributed")]
 use datafusion::execution::runtime_env::RuntimeEnvBuilder;
 #[cfg(feature = "distributed")]
-use datafusion::execution::session_state::SessionStateBuilder;
-#[cfg(feature = "distributed")]
-use datafusion::logical_expr::CreateExternalTable;
-#[cfg(feature = "distributed")]
 use datafusion::prelude::SessionConfig;
 use datafusion::{datasource::TableProvider, prelude::SessionContext};
 use futures::TryStreamExt;
-#[cfg(feature = "distributed")]
-use lance::datafusion::LanceTableProvider;
 use lance::Dataset;
 use std::sync::Arc;
 
+#[cfg(feature = "distributed")]
+use crate::distributed_runtime::build_distributed_session_state;
 #[cfg(feature = "distributed")]
 use crate::distributed_serde::lance_ballista_logical_serde;
 
@@ -40,45 +32,11 @@ pub async fn sql_query(ctx: &SessionContext, sql: &str) -> Result<Vec<RecordBatc
 }
 
 #[cfg(feature = "distributed")]
-#[derive(Debug, Default)]
-struct LanceTableFactory;
-
-#[cfg(feature = "distributed")]
-#[async_trait]
-impl TableProviderFactory for LanceTableFactory {
-    async fn create(
-        &self,
-        _state: &dyn Session,
-        cmd: &CreateExternalTable,
-    ) -> datafusion::error::Result<Arc<dyn TableProvider>> {
-        let uri = cmd.location.to_string();
-        let dataset = Dataset::open(&uri).await.map_err(|e| {
-            datafusion::error::DataFusionError::Execution(format!(
-                "failed to open lance dataset '{uri}': {e}"
-            ))
-        })?;
-        Ok(Arc::new(LanceTableProvider::new(
-            Arc::new(dataset),
-            false,
-            false,
-        )))
-    }
-}
-
-#[cfg(feature = "distributed")]
 fn distributed_client_state() -> datafusion::common::Result<SessionState> {
     let runtime = Arc::new(RuntimeEnvBuilder::new().build()?);
     let config = SessionConfig::new_with_ballista()
         .with_ballista_logical_extension_codec(lance_ballista_logical_serde());
-    let mut state = SessionStateBuilder::new()
-        .with_default_features()
-        .with_config(config)
-        .with_runtime_env(runtime)
-        .build();
-    state
-        .table_factories_mut()
-        .insert("LANCE".to_string(), Arc::new(LanceTableFactory));
-    Ok(state)
+    build_distributed_session_state(config, runtime)
 }
 
 #[cfg(feature = "distributed")]

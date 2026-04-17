@@ -5,6 +5,8 @@ use gaussinfra_framework::{
 };
 #[cfg(feature = "distributed")]
 use std::fs;
+use tracing::info;
+use tracing_subscriber::EnvFilter;
 
 #[derive(Parser, Debug)]
 #[command(author, version, about)]
@@ -67,6 +69,7 @@ enum Mode {
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    init_tracing();
     let cli = Cli::parse();
 
     match cli.mode {
@@ -77,7 +80,7 @@ async fn main() -> Result<()> {
             let batches = build_test_batches(num_rows, 1024)?;
             let rows = count_rows(&batches);
             let _dataset = storage::write_batches(&data_path, batches).await?;
-            println!("ingest complete: wrote {rows} rows into {data_path}");
+            info!(rows, data_path = %data_path, "ingest complete");
         }
         Mode::Standalone { data_path, sql, k } => {
             let dataset = storage::open_dataset(&data_path).await?;
@@ -85,10 +88,7 @@ async fn main() -> Result<()> {
             let ctx = query::create_session(vec![("data", provider)])?;
 
             let scalar_batches = query::sql_query(&ctx, &sql).await?;
-            println!(
-                "scalar query complete: {} rows",
-                count_rows(&scalar_batches)
-            );
+            info!(rows = count_rows(&scalar_batches), sql = %sql, "scalar query complete");
 
             let vector = random_query_vector();
             let vector_batches = query::vector_search(
@@ -99,9 +99,9 @@ async fn main() -> Result<()> {
                 Some("category = 'building'"),
             )
             .await?;
-            println!(
-                "vector query complete: {} rows (top-k over batches)",
-                count_rows(&vector_batches)
+            info!(
+                rows = count_rows(&vector_batches),
+                k, "vector query complete"
             );
         }
         Mode::Scheduler { bind, lance_tables } => {
@@ -137,9 +137,21 @@ async fn main() -> Result<()> {
                 statements.push(final_sql);
                 query::distributed_sql_script(&scheduler, &statements).await?
             };
-            println!("distributed query complete: {} rows", count_rows(&batches));
+            info!(
+                rows = count_rows(&batches),
+                scheduler = %scheduler,
+                "distributed query complete"
+            );
         }
     }
 
     Ok(())
+}
+
+fn init_tracing() {
+    let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
+    let _ = tracing_subscriber::fmt()
+        .with_env_filter(filter)
+        .with_target(false)
+        .try_init();
 }

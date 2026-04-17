@@ -1,3 +1,39 @@
 [workspace]
 members = ["crates/framework"]
 resolver = "2"
+
+[patch.crates-io]
+datafusion = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-catalog = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-catalog-listing = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-common = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-common-runtime = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-datasource = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-datasource-arrow = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-datasource-csv = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-datasource-json = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-datasource-parquet = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-doc = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-execution = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-expr = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-expr-common = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-functions = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-functions-aggregate = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-functions-aggregate-common = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-functions-nested = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-functions-table = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-functions-window = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-functions-window-common = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-macros = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-optimizer = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-physical-expr = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-physical-expr-adapter = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-physical-expr-common = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-physical-optimizer = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-physical-plan = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-proto = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-proto-common = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-pruning = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-session = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-sql = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion-substrait = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }

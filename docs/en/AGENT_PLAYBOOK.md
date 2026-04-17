@@ -6,7 +6,7 @@ This document is for AI-agent incremental modifications on `GaussInfra`.
 
 - workspace root: `/home/zjh/Projects/GaussInfra`
 - primary crate: `crates/framework`
-- key upstream dependencies: `deps/lance`, `deps/ballista`
+- key upstream dependencies: `deps/lance`, `deps/datafusion`, `deps/ballista`
 - supported modes:
   - standalone
   - distributed behind Cargo feature `distributed`
@@ -20,6 +20,7 @@ This document is for AI-agent incremental modifications on `GaussInfra`.
 | `crates/framework/src/storage.rs` | Lance dataset read/write and table provider binding | `write_batches`, `open_dataset`, `table_provider` |
 | `crates/framework/src/query.rs` | SQL, vector query, distributed client flow | `sql_query`, `vector_search`, `distributed_sql_script` |
 | `crates/framework/src/cluster.rs` | Ballista scheduler/executor bootstrap | `start_scheduler`, `start_executor` |
+| `crates/framework/src/distributed_runtime.rs` | Shared distributed session/runtime helpers | `build_distributed_session_state`, `block_on_lance` |
 | `crates/framework/src/distributed_serde.rs` | Logical plan and table-provider serde bridge | `LanceLogicalPlanSerde`, `lance_ballista_logical_serde` |
 | `crates/framework/tests/integration_test.rs` | Smoke tests | `smoke_*` tests |
 
