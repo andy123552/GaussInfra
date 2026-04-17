@@ -1,15 +1,15 @@
-# QUICKSTART (EN)
+# 快速开始
 
-This document focuses on setup, runnable commands, testing, and quick troubleshooting.
+这份文档聚焦环境准备、运行命令、测试方式和常见排障。
 
-## 1. Prerequisites
+## 1. 前置条件
 
-- OS: Linux/WSL2 recommended
-- Rust toolchain with Cargo (`rustup`, `cargo`)
-- Repository cloned at `/home/zjh/Projects/GaussInfra`
-- Submodules initialized (`deps/lance`, `deps/ballista`)
+- 推荐在 Linux 或 WSL2 中运行
+- 已安装 Rust toolchain 和 Cargo
+- 仓库位于 `/home/zjh/Projects/GaussInfra`
+- `deps/` 下的子模块已初始化
 
-## 2. Build and Check
+## 2. 构建与检查
 
 ```bash
 cd /home/zjh/Projects/GaussInfra
@@ -18,59 +18,59 @@ cargo check -p gaussinfra-framework
 cargo check -p gaussinfra-framework --features distributed
 ```
 
-## 3. Standalone Flow
+## 3. 单机流程
 
-### 3.1 Ingest demo data
+### 3.1 写入 demo 数据
 
 ```bash
 cargo run -p gaussinfra-framework -- ingest --data-path ./data --num-rows 10000
 ```
 
-### 3.2 Run standalone query
+### 3.2 执行单机查询
 
 ```bash
 cargo run -p gaussinfra-framework -- standalone --data-path ./data
 ```
 
-Optional SQL override:
+如需指定 SQL：
 
 ```bash
 cargo run -p gaussinfra-framework -- standalone --data-path ./data --sql "SELECT COUNT(*) FROM data"
 ```
 
-## 4. Distributed Flow
+## 4. 分布式流程
 
-Open multiple terminals.
+需要打开多个终端。
 
-### Terminal 1: scheduler
+### 终端 1：启动 scheduler
 
 ```bash
 cd /home/zjh/Projects/GaussInfra
 cargo run -p gaussinfra-framework --features distributed -- scheduler --bind 0.0.0.0:50050
 ```
 
-### Terminal 2: executor 1
+### 终端 2：启动 executor 1
 
 ```bash
 cd /home/zjh/Projects/GaussInfra
 cargo run -p gaussinfra-framework --features distributed -- executor --scheduler 127.0.0.1:50050 --bind 127.0.0.1:50051 --data-path ./data/executor1
 ```
 
-### Terminal 3: executor 2 (optional)
+### 终端 3：启动 executor 2
 
 ```bash
 cd /home/zjh/Projects/GaussInfra
 cargo run -p gaussinfra-framework --features distributed -- executor --scheduler 127.0.0.1:50050 --bind 127.0.0.1:50053 --data-path ./data/executor2
 ```
 
-### Terminal 4: distributed query
+### 终端 4：提交分布式查询
 
 ```bash
 cd /home/zjh/Projects/GaussInfra
 cargo run -p gaussinfra-framework --features distributed -- distributed-query --scheduler 127.0.0.1:50050 --sql "SELECT 1 AS ok"
 ```
 
-## 5. Real SQL Script Submission
+## 5. 提交真实 SQL 脚本
 
 ```bash
 cat > /tmp/create_demo.sql <<'SQL'
@@ -90,7 +90,7 @@ cargo run -p gaussinfra-framework --features distributed -- distributed-query \
   --sql-file /tmp/query_demo.sql
 ```
 
-## 6. Tests
+## 6. 测试
 
 ```bash
 cd /home/zjh/Projects/GaussInfra
@@ -98,23 +98,25 @@ cargo test -p gaussinfra-framework
 cargo test -p gaussinfra-framework --features distributed
 ```
 
-If you only need local smoke:
+只跑本地冒烟测试时：
 
 ```bash
 cargo test -p gaussinfra-framework smoke_ingest_and_query
 ```
 
-## 7. Directory Behavior
+## 7. 目录行为
 
-- `target/`: Cargo build artifacts and cache; can be deleted and regenerated.
-- `data/`: user runtime dataset/work dirs; not auto-cleaned.
-- Integration tests: create temp dirs and auto-clean them.
+- `target/`：Cargo 构建产物和缓存
+- `data/`：用户运行时数据目录和 executor 工作目录
+- 集成测试：使用临时目录，结束后自动清理
 
-## 8. Common Issues
+## 8. 常见问题
 
-- Distributed command says feature missing:
-  - Re-run with `--features distributed`.
-- Port bind error:
-  - Change `--bind` values to unused ports.
-- Lance table open failed:
-  - Confirm path exists and is reachable in current environment (WSL path vs Windows path).
+- 分布式命令提示 feature 缺失：
+  - 重新加上 `--features distributed`
+- 端口绑定失败：
+  - 更换 `--bind` 使用的端口
+- Lance 数据集打开失败：
+  - 确认路径在当前环境中真实存在
+- Windows 和 WSL 路径混用：
+  - 这个仓库优先在 WSL 内执行命令

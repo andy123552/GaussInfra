@@ -1,34 +1,58 @@
-# GaussInfra
+<p align="center">
+  <img src="https://img.shields.io/badge/language-Rust-f74c00" alt="Rust">
+  <img src="https://img.shields.io/badge/workspace-Cargo-0b7285" alt="Cargo">
+  <img src="https://img.shields.io/badge/storage-Lance-2563eb" alt="Lance">
+  <img src="https://img.shields.io/badge/query-DataFusion-7c3aed" alt="DataFusion">
+  <img src="https://img.shields.io/badge/distributed-Ballista-0f766e" alt="Ballista">
+  <img src="https://img.shields.io/badge/status-prototype-dd6b20" alt="Prototype">
+</p>
 
-![language](https://img.shields.io/badge/language-Rust-f74c00)
-![workspace](https://img.shields.io/badge/workspace-Cargo-0b7285)
-![storage](https://img.shields.io/badge/storage-Lance-3b82f6)
-![query](https://img.shields.io/badge/query-DataFusion-7c3aed)
-![distributed](https://img.shields.io/badge/distributed-Ballista-0f766e)
-![status](https://img.shields.io/badge/status-MVP-dd6b20)
+<h1 align="center">GaussInfra</h1>
 
-Source-level distributed analytics integration for Lance tables with DataFusion and Ballista.
+<p align="center">
+  Source-level distributed analytics integration for Lance tables with DataFusion and Ballista.
+</p>
 
-`Quickstart` | `System Design` | `Developer Guide` | `Agent Playbook`
+<p align="center">
+  <a href="docs/en/README.md">English</a>
+  |
+  <a href="docs/zh-CN/README.md">Simplified Chinese</a>
+</p>
 
-[Quickstart (EN)](docs/QUICKSTART.en.md) | [System Design (EN)](docs/SYSTEM_DESIGN.en.md) | [Developer Guide (EN)](docs/DEVELOPER_GUIDE.en.md) | [Agent Playbook (EN)](docs/AGENT_PLAYBOOK.en.md)  
-[Quickstart (ZH)](docs/QUICKSTART.zh-CN.md) | [System Design (ZH)](docs/SYSTEM_DESIGN.zh-CN.md) | [Developer Guide (ZH)](docs/DEVELOPER_GUIDE.zh-CN.md) | [Docs Index (ZH)](docs/README.zh-CN.md)
+<p align="center">
+  <a href="docs/en/QUICK_START.md">Quick Start</a>
+  |
+  <a href="docs/en/SYSTEM_DESIGN.md">System Design</a>
+  |
+  <a href="docs/en/DEVELOPER_GUIDE.md">Developer Guide</a>
+  |
+  <a href="docs/en/AGENT_PLAYBOOK.md">Agent Playbook</a>
+</p>
 
-* * *
+---
 
-## What Is GaussInfra?
+## Overview
 
-GaussInfra provides a source-level integration skeleton across:
+GaussInfra keeps the integration surface explicit across:
 
-- Lance for storage and vector indexing
-- DataFusion for local SQL execution
+- Lance for dataset storage and vector indexing
+- DataFusion for local query planning and execution
 - Ballista for distributed scheduling and execution
 
 The repository is intentionally narrow:
 
-- Keep the integration surface small and explicit
-- Validate standalone and distributed execution paths
-- Leave detailed design and operating guidance in `docs/`
+- keep storage, query, and cluster responsibilities separate
+- validate standalone and distributed paths in one workspace
+- document the implementation in a language-first docs tree
+
+## Current Capability Snapshot
+
+- ingest demo batches into a Lance dataset
+- run standalone SQL against a registered Lance table
+- run standalone vector search on the `embedding` column
+- start Ballista scheduler and executor with `distributed` feature enabled
+- submit distributed SQL, including multi-statement prepare plus query flow
+- verify standalone and distributed smoke paths in integration tests
 
 ## Architecture Snapshot
 
@@ -53,47 +77,38 @@ The repository is intentionally narrow:
      +-------+           +-----------+        +-----------+
 ```
 
-* * *
+## Documentation Layout
 
-## Repository Navigation
+| Language | Entry | Pages |
+|---|---|---|
+| English | [`docs/en/README.md`](docs/en/README.md) | README, System Design, Developer Guide, Quick Start, Agent Playbook |
+| Simplified Chinese | [`docs/zh-CN/README.md`](docs/zh-CN/README.md) | README, System Design, Developer Guide, Quick Start |
 
-| Goal | Start Here |
+## Start Here
+
+| Goal | Recommended Page |
 |---|---|
-| Understand roadmap, goals, and TODOs | [`docs/SYSTEM_DESIGN.en.md`](docs/SYSTEM_DESIGN.en.md) |
-| Understand code architecture and call paths | [`docs/DEVELOPER_GUIDE.en.md`](docs/DEVELOPER_GUIDE.en.md) |
-| Build, run, and test quickly | [`docs/QUICKSTART.en.md`](docs/QUICKSTART.en.md) |
-| Run AI-agent incremental changes safely | [`docs/AGENT_PLAYBOOK.en.md`](docs/AGENT_PLAYBOOK.en.md) |
-| Read Chinese docs | [`docs/README.zh-CN.md`](docs/README.zh-CN.md) |
-
-* * *
-
-## Why This Layout?
-
-- `README.md` is the public landing page on GitHub, so it should optimize for fast orientation.
-- `docs/` holds the detailed material that would otherwise make the homepage noisy.
-- `crates/framework/` remains the only first-party implementation crate in the current MVP.
-
-* * *
+| Understand architecture and scope | [`docs/en/SYSTEM_DESIGN.md`](docs/en/SYSTEM_DESIGN.md) |
+| Understand module boundaries and call paths | [`docs/en/DEVELOPER_GUIDE.md`](docs/en/DEVELOPER_GUIDE.md) |
+| Build, run, and test quickly | [`docs/en/QUICK_START.md`](docs/en/QUICK_START.md) |
+| Work with AI-agent incremental changes | [`docs/en/AGENT_PLAYBOOK.md`](docs/en/AGENT_PLAYBOOK.md) |
+| Read the Chinese docs tree | [`docs/zh-CN/README.md`](docs/zh-CN/README.md) |
 
 ## Repository Layout
 
-- `crates/framework/`: integration crate (`storage`, `query`, `cluster`, `distributed_serde`)
+- `crates/framework/`: integration crate (`storage`, `query`, `cluster`, `distributed_serde`, `main`)
 - `deps/`: upstream submodules (`lance`, `datafusion`, `ballista`)
-- `docs/`: design, developer, quickstart, and agent playbook documents
-- `tests/` and `crates/framework/tests/`: integration smoke test scopes
-
-* * *
+- `docs/`: language-first documentation roots
+- `data/`: local datasets and executor work directories
+- `tests/` and `crates/framework/tests/`: integration smoke test scope
 
 ## Minimal Commands
 
-For full procedures and troubleshooting, use Quickstart docs.
-
 ```bash
-# build checks
+cargo fmt
 cargo check -p gaussinfra-framework
 cargo check -p gaussinfra-framework --features distributed
 
-# tests
 cargo test -p gaussinfra-framework
 cargo test -p gaussinfra-framework --features distributed
 ```

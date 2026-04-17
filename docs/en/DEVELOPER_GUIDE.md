@@ -1,6 +1,6 @@
-# DEVELOPER_GUIDE (EN)
+# Developer Guide
 
-This guide is code-first. It focuses on architecture, call relationships, and extension points.
+This guide is code-first. It focuses on architecture, call relationships, and extension points in the current repository.
 
 ## 1. Architecture at a Glance
 
@@ -29,13 +29,13 @@ flowchart LR
 
 | Module | Role | Notes |
 |---|---|---|
-| `main.rs` | CLI dispatch and mode orchestration | No heavy business logic; delegates to module APIs |
-| `lib.rs` | Public API surface and demo batch generator | Also exports module namespace |
-| `storage.rs` | Lance IO boundary | Dataset open/write + DataFusion table provider conversion |
-| `query.rs` | Query execution facade | Local SQL, vector search, remote distributed SQL client |
-| `cluster.rs` | Distributed runtime bootstrap | Scheduler/executor startup, table registration, physical plan serde |
-| `distributed_serde.rs` | Logical/table-provider serializer-deserializer bridge | Ensures Lance table provider works across Ballista transport |
-| `tests/integration_test.rs` | End-to-end smoke tests | Covers standalone and distributed scenarios |
+| `main.rs` | CLI dispatch and mode orchestration | keep heavy business logic out of the CLI layer |
+| `lib.rs` | Public API surface and demo data generator | exports module namespace and helper functions |
+| `storage.rs` | Lance IO boundary | dataset open/write and DataFusion table provider conversion |
+| `query.rs` | Query execution facade | local SQL, vector search, remote distributed SQL client |
+| `cluster.rs` | Distributed runtime bootstrap | scheduler/executor startup, table registration, physical plan serde |
+| `distributed_serde.rs` | Logical and table-provider serde bridge | keeps Lance table provider transport working across Ballista |
+| `crates/framework/tests/integration_test.rs` | End-to-end smoke tests | covers standalone and distributed scenarios |
 
 ## 3. CLI to Call-Path Mapping
 
@@ -55,7 +55,7 @@ flowchart TD
 
 ## 4. Key Runtime Sequences
 
-### 4.1 Standalone query sequence
+### 4.1 Standalone Query Sequence
 
 ```mermaid
 sequenceDiagram
@@ -77,7 +77,7 @@ sequenceDiagram
     Q->>L: dataset.scan().nearest(...).try_into_stream()
 ```
 
-### 4.2 Distributed query sequence
+### 4.2 Distributed Query Sequence
 
 ```mermaid
 sequenceDiagram
@@ -90,7 +90,7 @@ sequenceDiagram
 
     U->>CLI: scheduler --bind ...
     CLI->>C: start_scheduler(...)
-    C->>B: start_server with logical+physical serde overrides
+    C->>B: start_server with logical and physical serde overrides
 
     U->>CLI: executor --scheduler --bind --data-path
     CLI->>C: start_executor(...)
@@ -101,47 +101,56 @@ sequenceDiagram
     Q->>B: SessionContext::remote_with_state(...)
     Q->>LSer: use lance_ballista_logical_serde()
     B-->>Q: RecordBatches
-    Q-->>CLI: Result batches
+    Q-->>CLI: result batches
 ```
 
 ## 5. `cluster.rs` vs `distributed_serde.rs`
 
-- `distributed_serde.rs` handles logical/table-provider layer serialization for Lance table provider transport.
-- `cluster.rs` handles physical extension plan serialization (`FilteredReadExec`) and runtime startup for scheduler/executor.
-- They are related by scope:
-  - `distributed_serde.rs` = logical side
-  - `cluster.rs` = physical side + process wiring
+- `distributed_serde.rs` handles logical and table-provider layer serialization for Lance provider transport
+- `cluster.rs` handles physical extension plan serialization and runtime startup for scheduler and executor
+- practical split:
+  - `distributed_serde.rs`: logical side
+  - `cluster.rs`: physical side plus process wiring
 
 ## 6. Data and Temp Directory Behavior
 
-- User `--data-path` directories persist until manually removed.
-- Executor work dir is auto-created if missing.
-- Test temp directories are ephemeral and auto-cleaned by `tempfile`.
+- user `--data-path` directories persist until manually removed
+- executor work dir is auto-created if missing
+- test temp directories are ephemeral and auto-cleaned by `tempfile`
 
 ## 7. Extension Points
 
-### 7.1 Add a new CLI mode
+### 7.1 Add a New CLI Mode
 
-1. Add variant in `Mode` enum (`main.rs`).
-2. Add match branch in `main()`.
-3. Delegate logic to target module (avoid packing logic into `main.rs`).
+1. Add a variant in `Mode` enum in `main.rs`.
+2. Add a matching branch in `main()`.
+3. Delegate real logic to a target module.
 
-### 7.2 Add a new distributed serde object
+### 7.2 Add a New Distributed Serde Object
 
-1. Define serializer-deserializer in `distributed_serde.rs` (logical) or `cluster.rs` (physical).
-2. Compose with fallback Ballista codec (do not hard replace globally).
-3. Add/extend distributed smoke test in `integration_test.rs`.
+1. Implement it in `distributed_serde.rs` for logical scope or `cluster.rs` for physical scope.
+2. Compose with Ballista fallback codec instead of replacing it wholesale.
+3. Extend distributed smoke coverage in `crates/framework/tests/integration_test.rs`.
 
-### 7.3 Add new data generation fields
+### 7.3 Extend Demo Data Fields
 
-1. Update schema in `lib.rs::demo_schema`.
-2. Update batch builder in `lib.rs::build_test_batches`.
-3. Validate ingest + standalone query smoke path.
+1. Update `lib.rs::demo_schema`.
+2. Update `lib.rs::build_test_batches`.
+3. Re-validate ingest plus standalone query flow.
 
 ## 8. Developer Checklist Before Commit
 
 - `cargo fmt`
 - `cargo check -p gaussinfra-framework`
-- If touching distributed code:
+- if touching distributed code:
   - `cargo check -p gaussinfra-framework --features distributed`
-- Run relevant `smoke_*` integration tests.
+- run relevant `smoke_*` integration tests
+
+## 9. Documentation Responsibilities
+
+- root `README.md`: public GitHub landing page
+- `docs/en/README.md`: English navigation root
+- `docs/en/SYSTEM_DESIGN.md`: architecture and roadmap context
+- `docs/en/DEVELOPER_GUIDE.md`: module and workflow understanding
+- `docs/en/QUICK_START.md`: runnable commands and troubleshooting
+- `docs/en/AGENT_PLAYBOOK.md`: agent-specific working rules
