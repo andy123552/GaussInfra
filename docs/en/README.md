@@ -28,7 +28,7 @@ This tree is organized by language first, then by reader task:
 
 ## Current Implementation Snapshot
 
-- workspace root at `/home/zjh/Projects/GaussInfra`
+- run commands from the repository root, for example after `cd <repo-root>`
 - primary crate at `crates/framework`
 - standalone path built on Lance plus DataFusion
 - distributed path built on Ballista behind Cargo feature `distributed`

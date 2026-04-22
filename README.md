@@ -99,12 +99,15 @@ The repository is intentionally narrow:
 - `crates/framework/`: integration crate (`storage`, `query`, `cluster`, `distributed_serde`, `main`)
 - `deps/`: upstream submodules (`lance`, `datafusion`, `ballista`)
 - `docs/`: language-first documentation roots
+- `scripts/`: local helper scripts such as `prepare_protoc.sh`
 - `data/`: local datasets and executor work directories
 - `tests/` and `crates/framework/tests/`: integration smoke test scope
 
 ## Minimal Commands
 
 ```bash
+eval "$(./scripts/prepare_protoc.sh --print-env)"
+
 cargo fmt
 cargo check -p gaussinfra-framework
 cargo check -p gaussinfra-framework --features distributed

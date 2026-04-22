@@ -6,27 +6,40 @@
 
 - 推荐在 Linux 或 WSL2 中运行
 - 已安装 Rust toolchain 和 Cargo
-- 仓库位于 `/home/zjh/Projects/GaussInfra`
+- 执行命令前先进入仓库根目录，例如 `cd <repo-root>`
 - `deps/` 下的子模块已初始化
+- Lance 和 Ballista 的构建脚本依赖 `protoc`
 
-## 2. 构建与检查
+## 2. 准备 Protoc
+
+仓库内提供了一个辅助脚本，会把固定版本的 `protoc` 下载到 `.tools/protoc/current`，并输出当前 shell 需要的环境变量：
 
 ```bash
-cd /home/zjh/Projects/GaussInfra
+cd <repo-root>
+eval "$(./scripts/prepare_protoc.sh --print-env)"
+protoc --version
+```
+
+如果当前 shell 已经准备过，再次执行同一条命令也是安全的。
+
+## 3. 构建与检查
+
+```bash
+cd <repo-root>
 cargo fmt
 cargo check -p gaussinfra-framework
 cargo check -p gaussinfra-framework --features distributed
 ```
 
-## 3. 单机流程
+## 4. 单机流程
 
-### 3.1 写入 demo 数据
+### 4.1 写入 demo 数据
 
 ```bash
 cargo run -p gaussinfra-framework -- ingest --data-path ./data --num-rows 10000
 ```
 
-### 3.2 执行单机查询
+### 4.2 执行单机查询
 
 ```bash
 cargo run -p gaussinfra-framework -- standalone --data-path ./data
@@ -38,39 +51,39 @@ cargo run -p gaussinfra-framework -- standalone --data-path ./data
 cargo run -p gaussinfra-framework -- standalone --data-path ./data --sql "SELECT COUNT(*) FROM data"
 ```
 
-## 4. 分布式流程
+## 5. 分布式流程
 
 需要打开多个终端。
 
 ### 终端 1：启动 scheduler
 
 ```bash
-cd /home/zjh/Projects/GaussInfra
+cd <repo-root>
 cargo run -p gaussinfra-framework --features distributed -- scheduler --bind 0.0.0.0:50050
 ```
 
 ### 终端 2：启动 executor 1
 
 ```bash
-cd /home/zjh/Projects/GaussInfra
+cd <repo-root>
 cargo run -p gaussinfra-framework --features distributed -- executor --scheduler 127.0.0.1:50050 --bind 127.0.0.1:50051 --data-path ./data/executor1
 ```
 
 ### 终端 3：启动 executor 2
 
 ```bash
-cd /home/zjh/Projects/GaussInfra
+cd <repo-root>
 cargo run -p gaussinfra-framework --features distributed -- executor --scheduler 127.0.0.1:50050 --bind 127.0.0.1:50053 --data-path ./data/executor2
 ```
 
 ### 终端 4：提交分布式查询
 
 ```bash
-cd /home/zjh/Projects/GaussInfra
+cd <repo-root>
 cargo run -p gaussinfra-framework --features distributed -- distributed-query --scheduler 127.0.0.1:50050 --sql "SELECT 1 AS ok"
 ```
 
-## 5. 提交真实 SQL 脚本
+## 6. 提交真实 SQL 脚本
 
 ```bash
 cat > /tmp/create_demo.sql <<'SQL'
@@ -90,10 +103,10 @@ cargo run -p gaussinfra-framework --features distributed -- distributed-query \
   --sql-file /tmp/query_demo.sql
 ```
 
-## 6. 测试
+## 7. 测试
 
 ```bash
-cd /home/zjh/Projects/GaussInfra
+cd <repo-root>
 cargo test -p gaussinfra-framework
 cargo test -p gaussinfra-framework --features distributed
 ```
@@ -104,13 +117,19 @@ cargo test -p gaussinfra-framework --features distributed
 cargo test -p gaussinfra-framework smoke_ingest_and_query
 ```
 
-## 7. 目录行为
+## 8. 目录行为
 
 - `target/`：Cargo 构建产物和缓存
 - `data/`：用户运行时数据目录和 executor 工作目录
 - 集成测试：使用临时目录，结束后自动清理
 
-## 8. 常见问题
+## 9. 常见问题
+
+- 找不到 `protoc`：
+  - 执行 `eval "$(./scripts/prepare_protoc.sh --print-env)"`
+- 下载失败：
+  - 确认系统里有 `curl` 或 `wget`
+  - 确认系统里有 `unzip`、`bsdtar` 或 `python3` 用于解压 zip
 
 - 分布式命令提示 feature 缺失：
   - 重新加上 `--features distributed`

@@ -21,7 +21,7 @@
 
 ## 当前实现概览
 
-- 工作区根目录：`/home/zjh/Projects/GaussInfra`
+- 运行命令前先进入仓库根目录，例如执行 `cd <repo-root>`
 - 主 crate：`crates/framework`
 - 单机路径：Lance + DataFusion
 - 分布式路径：Ballista，受 Cargo feature `distributed` 控制

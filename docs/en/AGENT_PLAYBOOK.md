@@ -4,7 +4,7 @@ This document is for AI-agent incremental modifications on `GaussInfra`.
 
 ## 1. Scope
 
-- workspace root: `/home/zjh/Projects/GaussInfra`
+- run commands from the repository root, for example after `cd <repo-root>`
 - primary crate: `crates/framework`
 - key upstream dependencies: `deps/lance`, `deps/datafusion`, `deps/ballista`
 - supported modes:

@@ -928,7 +928,6 @@ dependencies = [
 [[package]]
 name = "ballista"
 version = "52.0.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/ballista#3950f0b31a105e658a1a541c5672e54411ca7ee1"
 dependencies = [
  "async-trait",
  "ballista-core",
@@ -941,7 +940,6 @@ dependencies = [
 [[package]]
 name = "ballista-core"
 version = "52.0.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/ballista#3950f0b31a105e658a1a541c5672e54411ca7ee1"
 dependencies = [
  "arrow-flight",
  "async-trait",
@@ -972,7 +970,6 @@ dependencies = [
 [[package]]
 name = "ballista-executor"
 version = "52.0.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/ballista#3950f0b31a105e658a1a541c5672e54411ca7ee1"
 dependencies = [
  "arrow",
  "arrow-flight",
@@ -996,7 +993,6 @@ dependencies = [
 [[package]]
 name = "ballista-scheduler"
 version = "52.0.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/ballista#3950f0b31a105e658a1a541c5672e54411ca7ee1"
 dependencies = [
  "arrow-flight",
  "async-trait",
@@ -1617,7 +1613,6 @@ dependencies = [
 [[package]]
 name = "datafusion"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "arrow-schema",
@@ -1671,7 +1666,6 @@ dependencies = [
 [[package]]
 name = "datafusion-catalog"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "async-trait",
@@ -1695,7 +1689,6 @@ dependencies = [
 [[package]]
 name = "datafusion-catalog-listing"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "async-trait",
@@ -1717,7 +1710,6 @@ dependencies = [
 [[package]]
 name = "datafusion-common"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "ahash",
  "arrow",
@@ -1740,7 +1732,6 @@ dependencies = [
 [[package]]
 name = "datafusion-common-runtime"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "futures",
  "log",
@@ -1750,7 +1741,6 @@ dependencies = [
 [[package]]
 name = "datafusion-datasource"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "async-compression",
@@ -1784,7 +1774,6 @@ dependencies = [
 [[package]]
 name = "datafusion-datasource-arrow"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "arrow-ipc",
@@ -1807,7 +1796,6 @@ dependencies = [
 [[package]]
 name = "datafusion-datasource-csv"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "async-trait",
@@ -1829,7 +1817,6 @@ dependencies = [
 [[package]]
 name = "datafusion-datasource-json"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "async-trait",
@@ -1850,7 +1837,6 @@ dependencies = [
 [[package]]
 name = "datafusion-datasource-parquet"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "async-trait",
@@ -1879,12 +1865,10 @@ dependencies = [
 [[package]]
 name = "datafusion-doc"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 
 [[package]]
 name = "datafusion-execution"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "async-trait",
@@ -1904,7 +1888,6 @@ dependencies = [
 [[package]]
 name = "datafusion-expr"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "async-trait",
@@ -1926,7 +1909,6 @@ dependencies = [
 [[package]]
 name = "datafusion-expr-common"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "datafusion-common",
@@ -1938,7 +1920,6 @@ dependencies = [
 [[package]]
 name = "datafusion-functions"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "arrow-buffer",
@@ -1968,7 +1949,6 @@ dependencies = [
 [[package]]
 name = "datafusion-functions-aggregate"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "ahash",
  "arrow",
@@ -1988,7 +1968,6 @@ dependencies = [
 [[package]]
 name = "datafusion-functions-aggregate-common"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "ahash",
  "arrow",
@@ -2000,7 +1979,6 @@ dependencies = [
 [[package]]
 name = "datafusion-functions-nested"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "arrow-ord",
@@ -2022,7 +2000,6 @@ dependencies = [
 [[package]]
 name = "datafusion-functions-table"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "async-trait",
@@ -2037,7 +2014,6 @@ dependencies = [
 [[package]]
 name = "datafusion-functions-window"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "datafusion-common",
@@ -2054,7 +2030,6 @@ dependencies = [
 [[package]]
 name = "datafusion-functions-window-common"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "datafusion-common",
  "datafusion-physical-expr-common",
@@ -2063,7 +2038,6 @@ dependencies = [
 [[package]]
 name = "datafusion-macros"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "datafusion-doc",
  "quote",
@@ -2073,7 +2047,6 @@ dependencies = [
 [[package]]
 name = "datafusion-optimizer"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "chrono",
@@ -2092,7 +2065,6 @@ dependencies = [
 [[package]]
 name = "datafusion-physical-expr"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "ahash",
  "arrow",
@@ -2115,7 +2087,6 @@ dependencies = [
 [[package]]
 name = "datafusion-physical-expr-adapter"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "datafusion-common",
@@ -2129,7 +2100,6 @@ dependencies = [
 [[package]]
 name = "datafusion-physical-expr-common"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "ahash",
  "arrow",
@@ -2145,7 +2115,6 @@ dependencies = [
 [[package]]
 name = "datafusion-physical-optimizer"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "datafusion-common",
@@ -2163,7 +2132,6 @@ dependencies = [
 [[package]]
 name = "datafusion-physical-plan"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "ahash",
  "arrow",
@@ -2193,7 +2161,6 @@ dependencies = [
 [[package]]
 name = "datafusion-proto"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "chrono",
@@ -2219,7 +2186,6 @@ dependencies = [
 [[package]]
 name = "datafusion-proto-common"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "datafusion-common",
@@ -2229,7 +2195,6 @@ dependencies = [
 [[package]]
 name = "datafusion-pruning"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "datafusion-common",
@@ -2245,7 +2210,6 @@ dependencies = [
 [[package]]
 name = "datafusion-session"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "async-trait",
  "datafusion-common",
@@ -2258,7 +2222,6 @@ dependencies = [
 [[package]]
 name = "datafusion-sql"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "arrow",
  "bigdecimal",
@@ -2275,7 +2238,6 @@ dependencies = [
 [[package]]
 name = "datafusion-substrait"
 version = "52.5.0"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/datafusion#31d2bd3a7226f1c6d848429b282949c5b8403076"
 dependencies = [
  "async-recursion",
  "async-trait",
@@ -2580,7 +2542,6 @@ checksum = "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c"
 [[package]]
 name = "fsst"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow-array",
  "rand 0.9.4",
@@ -3593,7 +3554,6 @@ dependencies = [
 [[package]]
 name = "lance"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow",
  "arrow-arith",
@@ -3661,7 +3621,6 @@ dependencies = [
 [[package]]
 name = "lance-arrow"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow-array",
  "arrow-buffer",
@@ -3683,7 +3642,6 @@ dependencies = [
 [[package]]
 name = "lance-bitpacking"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrayref",
  "paste",
@@ -3693,7 +3651,6 @@ dependencies = [
 [[package]]
 name = "lance-core"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow-array",
  "arrow-buffer",
@@ -3731,7 +3688,6 @@ dependencies = [
 [[package]]
 name = "lance-datafusion"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow",
  "arrow-array",
@@ -3766,7 +3722,6 @@ dependencies = [
 [[package]]
 name = "lance-datagen"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow",
  "arrow-array",
@@ -3785,7 +3740,6 @@ dependencies = [
 [[package]]
 name = "lance-encoding"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow-arith",
  "arrow-array",
@@ -3823,7 +3777,6 @@ dependencies = [
 [[package]]
 name = "lance-file"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow-arith",
  "arrow-array",
@@ -3856,7 +3809,6 @@ dependencies = [
 [[package]]
 name = "lance-geo"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "datafusion",
  "geo-traits",
@@ -3871,7 +3823,6 @@ dependencies = [
 [[package]]
 name = "lance-index"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow",
  "arrow-arith",
@@ -3940,7 +3891,6 @@ dependencies = [
 [[package]]
 name = "lance-io"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow",
  "arrow-arith",
@@ -3985,7 +3935,6 @@ dependencies = [
 [[package]]
 name = "lance-linalg"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow-array",
  "arrow-buffer",
@@ -4002,7 +3951,6 @@ dependencies = [
 [[package]]
 name = "lance-namespace"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow",
  "async-trait",
@@ -4029,7 +3977,6 @@ dependencies = [
 [[package]]
 name = "lance-table"
 version = "5.1.0-beta.3"
-source = "git+file:///home/zjh/Projects/GaussInfra/deps/lance#0a0d53b5ef4b0f65bb775ce63bdcabc79d1d14b8"
 dependencies = [
  "arrow",
  "arrow-array",

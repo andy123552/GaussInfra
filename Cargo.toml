@@ -1,39 +1,41 @@
 [workspace]
+# Vendored upstream repos are used as local path dependencies, not as workspace members.
+exclude = ["deps/ballista", "deps/datafusion", "deps/lance"]
 members = ["crates/framework"]
 resolver = "2"
 
 [patch.crates-io]
-datafusion = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-catalog = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-catalog-listing = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-common = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-common-runtime = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-datasource = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-datasource-arrow = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-datasource-csv = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-datasource-json = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-datasource-parquet = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-doc = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-execution = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-expr = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-expr-common = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-functions = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-functions-aggregate = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-functions-aggregate-common = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-functions-nested = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-functions-table = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-functions-window = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-functions-window-common = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-macros = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-optimizer = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-physical-expr = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-physical-expr-adapter = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-physical-expr-common = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-physical-optimizer = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-physical-plan = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-proto = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-proto-common = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-pruning = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-session = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-sql = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
-datafusion-substrait = { git = "file:///home/zjh/Projects/GaussInfra/deps/datafusion" }
+datafusion = { path = "deps/datafusion/datafusion/core" }
+datafusion-catalog = { path = "deps/datafusion/datafusion/catalog" }
+datafusion-catalog-listing = { path = "deps/datafusion/datafusion/catalog-listing" }
+datafusion-common = { path = "deps/datafusion/datafusion/common" }
+datafusion-common-runtime = { path = "deps/datafusion/datafusion/common-runtime" }
+datafusion-datasource = { path = "deps/datafusion/datafusion/datasource" }
+datafusion-datasource-arrow = { path = "deps/datafusion/datafusion/datasource-arrow" }
+datafusion-datasource-csv = { path = "deps/datafusion/datafusion/datasource-csv" }
+datafusion-datasource-json = { path = "deps/datafusion/datafusion/datasource-json" }
+datafusion-datasource-parquet = { path = "deps/datafusion/datafusion/datasource-parquet" }
+datafusion-doc = { path = "deps/datafusion/datafusion/doc" }
+datafusion-execution = { path = "deps/datafusion/datafusion/execution" }
+datafusion-expr = { path = "deps/datafusion/datafusion/expr" }
+datafusion-expr-common = { path = "deps/datafusion/datafusion/expr-common" }
+datafusion-functions = { path = "deps/datafusion/datafusion/functions" }
+datafusion-functions-aggregate = { path = "deps/datafusion/datafusion/functions-aggregate" }
+datafusion-functions-aggregate-common = { path = "deps/datafusion/datafusion/functions-aggregate-common" }
+datafusion-functions-nested = { path = "deps/datafusion/datafusion/functions-nested" }
+datafusion-functions-table = { path = "deps/datafusion/datafusion/functions-table" }
+datafusion-functions-window = { path = "deps/datafusion/datafusion/functions-window" }
+datafusion-functions-window-common = { path = "deps/datafusion/datafusion/functions-window-common" }
+datafusion-macros = { path = "deps/datafusion/datafusion/macros" }
+datafusion-optimizer = { path = "deps/datafusion/datafusion/optimizer" }
+datafusion-physical-expr = { path = "deps/datafusion/datafusion/physical-expr" }
+datafusion-physical-expr-adapter = { path = "deps/datafusion/datafusion/physical-expr-adapter" }
+datafusion-physical-expr-common = { path = "deps/datafusion/datafusion/physical-expr-common" }
+datafusion-physical-optimizer = { path = "deps/datafusion/datafusion/physical-optimizer" }
+datafusion-physical-plan = { path = "deps/datafusion/datafusion/physical-plan" }
+datafusion-proto = { path = "deps/datafusion/datafusion/proto" }
+datafusion-proto-common = { path = "deps/datafusion/datafusion/proto-common" }
+datafusion-pruning = { path = "deps/datafusion/datafusion/pruning" }
+datafusion-session = { path = "deps/datafusion/datafusion/session" }
+datafusion-sql = { path = "deps/datafusion/datafusion/sql" }
+datafusion-substrait = { path = "deps/datafusion/datafusion/substrait" }

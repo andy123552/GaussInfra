@@ -13,15 +13,15 @@ clap = { version = "4", features = ["derive"] }
 datafusion = "=52.5.0"
 datafusion-proto = "=52.5.0"
 futures = "0.3"
-lance = { git = "file:///home/zjh/Projects/GaussInfra/deps/lance", package = "lance", features = ["substrait"] }
-lance-datafusion = { git = "file:///home/zjh/Projects/GaussInfra/deps/lance", package = "lance-datafusion" }
+lance = { path = "../../deps/lance/rust/lance", features = ["substrait"] }
+lance-datafusion = { path = "../../deps/lance/rust/lance-datafusion" }
 prost = "0.14"
 rand = "0.8"
 tokio = { version = "1", features = ["full"] }
-ballista = { git = "file:///home/zjh/Projects/GaussInfra/deps/ballista", package = "ballista", default-features = false, optional = true }
-ballista-core = { git = "file:///home/zjh/Projects/GaussInfra/deps/ballista", package = "ballista-core", default-features = false, optional = true }
-ballista-executor = { git = "file:///home/zjh/Projects/GaussInfra/deps/ballista", package = "ballista-executor", default-features = false, optional = true }
-ballista-scheduler = { git = "file:///home/zjh/Projects/GaussInfra/deps/ballista", package = "ballista-scheduler", default-features = false, optional = true }
+ballista = { path = "../../deps/ballista/ballista/client", default-features = false, optional = true }
+ballista-core = { path = "../../deps/ballista/ballista/core", default-features = false, optional = true }
+ballista-executor = { path = "../../deps/ballista/ballista/executor", default-features = false, optional = true }
+ballista-scheduler = { path = "../../deps/ballista/ballista/scheduler", default-features = false, optional = true }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
