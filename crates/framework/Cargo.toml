@@ -6,28 +6,24 @@ edition = "2021"
 [dependencies]
 anyhow = "1"
 async-trait = "0.1"
-arrow = "57"
-arrow-array = "57"
-arrow-schema = "57"
+arrow = "53"
+arrow-array = "53"
+arrow-schema = "53"
 clap = { version = "4", features = ["derive"] }
-datafusion = "=52.5.0"
-datafusion-proto = "=52.5.0"
+datafusion = "42"
+datafusion-proto = "42"
 futures = "0.3"
-lance = { path = "../../deps/lance/rust/lance", features = ["substrait"] }
-lance-datafusion = { path = "../../deps/lance/rust/lance-datafusion" }
-prost = "0.14"
+lance = "0.21"
+lance-datafusion = "0.21"
+prost = "0.12"
 rand = "0.8"
 tokio = { version = "1", features = ["full"] }
-ballista = { path = "../../deps/ballista/ballista/client", default-features = false, optional = true }
-ballista-core = { path = "../../deps/ballista/ballista/core", default-features = false, optional = true }
-ballista-executor = { path = "../../deps/ballista/ballista/executor", default-features = false, optional = true }
-ballista-scheduler = { path = "../../deps/ballista/ballista/scheduler", default-features = false, optional = true }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 [features]
 default = []
-distributed = ["ballista", "ballista-core", "ballista-executor", "ballista-scheduler"]
+distributed = []
 
 [dev-dependencies]
 tempfile = "3"

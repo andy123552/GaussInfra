@@ -1,7 +1,7 @@
 ﻿use anyhow::{Context, Result};
 use arrow_array::{RecordBatch, RecordBatchIterator};
 use datafusion::datasource::TableProvider;
-use lance::{datafusion::LanceTableProvider, dataset::WriteParams, Dataset};
+use lance::{dataset::WriteParams, Dataset};
 use std::sync::Arc;
 
 pub async fn open_dataset(path: &str) -> Result<Arc<Dataset>> {
@@ -25,5 +25,5 @@ pub async fn write_batches(path: &str, batches: Vec<RecordBatch>) -> Result<Arc<
 }
 
 pub fn table_provider(dataset: Arc<Dataset>) -> Arc<dyn TableProvider> {
-    Arc::new(LanceTableProvider::new(dataset, false, false))
+    dataset as Arc<dyn TableProvider>
 }
